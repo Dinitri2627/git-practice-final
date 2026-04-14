@@ -20,4 +20,58 @@
 #### Linux (Ubuntu/Debian)
 ```bash
 sudo apt update
-sudo apt install gitЫ
+sudo apt install git
+Пример вывода: Reading package lists... Done, затем Setting up git...
+
+1.3 Первоначальная настройка
+bash
+git config --global user.name "Ваше Имя"
+git config --global user.email "your_email@example.com"
+Пример: git config --global user.name "Ivan Ivanov"
+
+2. Команды для локальной работы с Git
+2.1 Инициализация репозитория
+bash
+git init
+Пример вывода: Initialized empty Git repository in /home/user/project/.git/
+
+2.2 Проверка состояния
+bash
+git status
+Пример вывода: On branch master / Untracked files: (use "git add <file>...")
+
+2.3 Добавление файлов в индекс
+bash
+git add filename.txt      # добавить конкретный файл
+git add .                 # добавить все файлы в текущей папке
+Пример: git add README.md
+
+2.4 Создание коммита
+bash
+git commit -m "Описание изменений"
+Пример: git commit -m "Initial commit: added README"
+
+2.5 Просмотр истории
+bash
+git log --oneline
+Пример вывода:
+
+text
+a1b2c3d Initial commit: added README
+d4e5f6g Added new feature
+2.6 Ветки
+bash
+git branch new-feature      # создать ветку
+git checkout new-feature    # переключиться на ветку
+git checkout -b another     # создать и переключиться
+git branch                  # список веток (текущая отмечена *)
+git merge new-feature       # слить ветку new-feature в текущую
+Пример: git checkout -b feature/header
+
+2.7 Отмена изменений
+bash
+git restore file.txt        # отменить правки в файле (до последнего коммита)
+git restore --staged file   # убрать файл из индекса (staging area)
+git reset --soft HEAD~1     # откатить последний коммит, сохранив изменения в файлах
+git reset --hard HEAD~1     # полностью отменить последний коммит и все изменения
+Пример: git restore index.html
